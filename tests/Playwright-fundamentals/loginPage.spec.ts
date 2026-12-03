@@ -11,5 +11,9 @@ test('Valid login', async ({ page }) => {
 
     await expect(page).toHaveURL('/inventory/');
 
+    await page.context().storageState({
+        path: 'playwright/.auth/admin.json'
+    });
+
 
 })
