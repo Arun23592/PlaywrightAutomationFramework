@@ -15,5 +15,9 @@ test('Valid login', async ({ page }) => {
         path: 'playwright/.auth/admin.json'
     });
 
+    page.on('dialog', async dialog => {
+        console.log(dialog.message());
+        await dialog.accept();
+    })
 
 })
